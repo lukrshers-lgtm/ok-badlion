@@ -1,0 +1,8 @@
+[{
+  "modid": "badlionremake",
+  "name": "Badlion Client Remake",
+  "description": "Fan-made HUD, modules and classic dark-blue UI for Minecraft 1.8.9. Not affiliated with Badlion.",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "authorList": ["You"]
+}]
