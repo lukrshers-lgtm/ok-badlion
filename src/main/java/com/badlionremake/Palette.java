@@ -3,6 +3,8 @@ package com.badlionremake;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.renderer.ThreadDownloadImageData;
+import net.minecraft.util.ResourceLocation;
 
 /** Colours and tiny drawing helpers shared by every screen. Only fixed-function drawing (GL4ES safe). */
 public final class Palette {
@@ -12,6 +14,9 @@ public final class Palette {
     public static final String[] COLOR_NAMES = {"White", "Blue", "Red", "Green", "Yellow", "Orange", "Purple", "Cyan"};
     public static final int[] COLORS = {0xFFFFFFFF, 0xFF2F9BFF, 0xFFFF5555, 0xFF55FF55, 0xFFFFFF55, 0xFFFFAA33, 0xFFB070FF, 0xFF55FFFF};
 
+    private static final ResourceLocation BADLION_LOGO = new ResourceLocation("badlionremake", "textures/gui/badlion-logo");
+    private static final String BADLION_LOGO_URL = "https://assets.badlion.net/site/assets/badlion-logo.png";
+
     private Palette() {}
 
     public static int bg() {
@@ -19,21 +24,23 @@ public final class Palette {
         return (a << 24) | 0x0A0F16;
     }
 
-    /** Own logo: blue badge with a "B" plus wordmark. Drawn with rectangles and the vanilla font. */
+    /** Draws the official Badlion lion-and-diamond mark beside the remake wordmark. */
     public static void logo(int cx, int y, float s) {
         Minecraft mc = Minecraft.getMinecraft();
+        if (mc.getTextureManager().getTexture(BADLION_LOGO) == null) {
+            mc.getTextureManager().loadTexture(BADLION_LOGO,
+                    new ThreadDownloadImageData(null, BADLION_LOGO_URL, null, null));
+        }
+
         int tw = mc.fontRendererObj.getStringWidth("BADLION") * 2;
         float total = 40 + tw;
         GlStateManager.pushMatrix();
         GlStateManager.translate(cx - total * s / 2f, y, 0f);
         GlStateManager.scale(s, s, 1f);
-        Gui.drawRect(0, 0, 32, 32, BLUE);
-        Gui.drawRect(2, 2, 30, 30, BG_TOP);
-        GlStateManager.pushMatrix();
-        GlStateManager.translate(10f, 8f, 0f);
-        GlStateManager.scale(2f, 2f, 1f);
-        mc.fontRendererObj.drawString("B", 0, 0, BLUE, false);
-        GlStateManager.popMatrix();
+
+        mc.getTextureManager().bindTexture(BADLION_LOGO);
+        Gui.drawModalRectWithCustomSizedTexture(0, 0, 0f, 0f, 32, 32, 876f, 876f);
+
         GlStateManager.pushMatrix();
         GlStateManager.translate(40f, 3f, 0f);
         GlStateManager.scale(2f, 2f, 1f);
