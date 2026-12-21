@@ -49,8 +49,7 @@ jobs:
           HASH=$(sha256sum build/libs/*.jar | awk '{print $1}')
           notes="Badlion Client Remake ${GITHUB_REF_NAME} - built from commit ${GITHUB_SHA}.
 
-          SHA256:
-          \x60${HASH}\x60"
+          SHA256: ${HASH}"
           gh release create "${GITHUB_REF_NAME}" build/libs/*.jar \
             --title "Badlion Client Remake ${GITHUB_REF_NAME}" \
             --notes "$notes"
